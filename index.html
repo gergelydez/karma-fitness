@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karma Fitness — Gherla</title>
+<meta name="description" content="Karma Fitness Gherla — Sala de fitness #1 din Gherla. Antrenamente, cardio, forță, clase de grup. Rating 4.9★. Str. Bobâlna Nr.8-10.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,800;0,900;1,300;1,700;1,800;1,900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --yellow:#f5e642;
+  --red:#ef4444;
+  --gray:#1a1a1a;
+  --gray2:#2a2a2a;
+  --text-muted:rgba(255,255,255,0.55);
+  --font-display:'Barlow Condensed',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --nav-h:72px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:var(--font-body);
+  font-weight:400;
+  overflow-x:hidden;
+  cursor:none;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{cursor:none;border:none;background:none;font-family:inherit}
+
+/* ─── CURSOR ─── */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--yellow);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:difference;
+  transition:transform .15s ease,width .2s,height .2s;
+}
+#cursor-ring{
+  position:fixed;width:40px;height:40px;
+  border:1px solid rgba(245,230,66,.45);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:left .1s ease,top .1s ease;
+}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:20px;height:20px}
+
+/* ─── DEMO BANNER ─── */
+#demo-banner{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  height:36px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(90deg,#0a0a0a 0%,#1a1a0a 20%,#3a3a00 40%,#f5e642 50%,#3a3a00 60%,#1a1a0a 80%,#0a0a0a 100%);
+  background-size:200% 100%;
+  animation:shimmer 3s linear infinite;
+  overflow:hidden;
+}
+#demo-banner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(245,230,66,.15) 50%,transparent 100%);
+  background-size:200% 100%;
+  animation:shimmer 2s linear infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+#demo-banner span{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--white);
+  position:relative;z-index:1;
+}
+#demo-banner em{color:var(--yellow);font-style:normal}
+
+/* ─── NAVBAR ─── */
+nav{
+  position:fixed;top:36px;left:0;width:100%;z-index:900;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,4vw,60px);
+  transition:background .4s,backdrop-filter .4s,box-shadow .4s;
+}
+nav.scrolled{
+  background:rgba(10,10,10,.85);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 1px 0 rgba(255,255,255,.06);
+}
+.nav-logo{
+  font-family:var(--font-display);font-size:26px;font-weight:900;
+  letter-spacing:-.01em;text-transform:uppercase;
+  line-height:1;
+}
+.nav-logo em{color:var(--yellow);font-style:normal}
+.nav-links{
+  display:flex;gap:36px;list-style:none;
+}
+.nav-links a{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  opacity:.7;transition:opacity .2s;
+}
+.nav-links a:hover{opacity:1}
+.nav-cta{
+  font-family:var(--font-display);font-size:11px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:var(--yellow);color:var(--black);
+  padding:10px 22px;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:#fff;transform:scale(1.03)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  width:28px;cursor:none;
+}
+.hamburger span{
+  display:block;height:2px;background:var(--white);
+  transition:transform .35s,opacity .35s,width .35s;transform-origin:left center;
+}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(1px,-1px)}
+.hamburger.open span:nth-child(2){opacity:0;width:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(1px,1px)}
+
+/* ─── MOBILE MENU ─── */
+#mobile-menu{
+  position:fixed;inset:0;z-index:850;
+  background:rgba(10,10,10,.97);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;pointer-events:none;
+  transition:opacity .4s;
+}
+#mobile-menu.open{opacity:1;pointer-events:all}
+#mobile-menu a{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,52px);
+  font-weight:900;font-style:italic;text-transform:uppercase;
+  letter-spacing:-.02em;line-height:1.1;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .4s,transform .4s,color .2s;
+}
+#mobile-menu.open a{opacity:1;transform:translateY(0)}
+#mobile-menu.open a:nth-child(1){transition-delay:.05s}
+#mobile-menu.open a:nth-child(2){transition-delay:.1s}
+#mobile-menu.open a:nth-child(3){transition-delay:.15s}
+#mobile-menu.open a:nth-child(4){transition-delay:.2s}
+#mobile-menu.open a:nth-child(5){transition-delay:.25s}
+#mobile-menu.open a:nth-child(6){transition-delay:.3s}
+#mobile-menu a:hover{color:var(--yellow)}
+.menu-phone{
+  margin-top:24px;
+  font-family:var(--font-display);font-size:18px;font-weight:400;
+  letter-spacing:.1em;color:var(--text-muted);
+  opacity:0;transition:opacity .4s .35s;
+}
+#mobile-menu.open .menu-phone{opacity:1}
+
+/* ─── HERO ─── */
+#hero{
+  position:relative;height:100svh;min-height:600px;
+  display:flex;align-items:flex-end;
+  padding:0 clamp(20px,5vw,80px) clamp(60px,8vh,100px);
+  overflow:hidden;margin-top:calc(36px + var(--nav-h));
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:#111;overflow:hidden;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  transform-origin:center;
+  animation:kenburns 16s ease-in-out infinite alternate;
+  opacity:0;transition:opacity 1s;
+}
+.hero-bg img.loaded{opacity:1}
+@keyframes kenburns{0%{transform:scale(1.08)}100%{transform:scale(1.15)}}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,.95) 0%,rgba(10,10,10,.4) 50%,rgba(10,10,10,.2) 100%);
+}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--yellow)}
+.hero-h1{
+  font-family:var(--font-display);
+  font-size:clamp(60px,10vw,110px);
+  font-weight:900;text-transform:uppercase;line-height:.92;
+  letter-spacing:-.02em;
+  opacity:0;animation:fadeUp .8s .35s forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--yellow)}
+.hero-sub{
+  margin-top:20px;font-size:14px;font-weight:400;
+  opacity:0;color:rgba(255,255,255,.65);line-height:1.6;max-width:440px;
+  animation:fadeUp .8s .5s forwards;
+}
+.hero-actions{
+  margin-top:32px;display:flex;gap:16px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .65s forwards;
+}
+.btn-primary{
+  font-family:var(--font-display);font-size:12px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:var(--yellow);color:var(--black);
+  padding:16px 36px;
+  transition:background .2s,transform .2s;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+.btn-primary:hover{background:#fff;transform:translateY(-2px)}
+.btn-ghost{
+  font-family:var(--font-display);font-size:12px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,.4);color:var(--white);
+  padding:15px 36px;
+  transition:border-color .2s,background .2s;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-badge{
+  position:absolute;bottom:clamp(60px,8vh,100px);right:clamp(20px,5vw,80px);
+  background:rgba(255,255,255,.08);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.12);
+  padding:16px 22px;z-index:2;
+  opacity:0;animation:fadeUp .8s .8s forwards;
+}
+.hero-badge .stars{
+  font-family:var(--font-display);font-size:26px;font-weight:900;
+  color:var(--yellow);letter-spacing:-.01em;
+}
+.hero-badge .count{
+  font-size:11px;font-weight:400;color:rgba(255,255,255,.6);
+  letter-spacing:.08em;text-transform:uppercase;margin-top:2px;
+}
+.scroll-indicator{
+  position:absolute;right:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  z-index:2;opacity:0;animation:fadeUp .8s 1s forwards;
+}
+.scroll-line{
+  width:1px;height:60px;background:rgba(255,255,255,.25);
+  position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;top:-60px;left:0;width:1px;height:60px;
+  background:var(--yellow);
+  animation:scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{top:-60px}100%{top:60px}}
+.scroll-text{
+  font-family:var(--font-display);font-size:9px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);
+  writing-mode:vertical-rl;text-orientation:mixed;
+}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(28px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{
+  background:var(--yellow);overflow:hidden;
+  padding:14px 0;border-top:2px solid rgba(0,0,0,.1);
+}
+.marquee-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marqueeRoll 18s linear infinite;
+}
+.marquee-item{
+  font-family:var(--font-display);font-size:15px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--black);
+  padding:0 28px;display:flex;align-items:center;gap:28px;
+}
+.marquee-dot{width:5px;height:5px;background:var(--black);border-radius:50%;flex-shrink:0}
+@keyframes marqueeRoll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── STATS BAR ─── */
+.stats-bar{
+  background:var(--gray);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transform:translateY(-52px);
+  margin-bottom:-52px;
+  position:relative;z-index:10;
+}
+.stat-item{
+  padding:36px 28px;border-right:1px solid rgba(255,255,255,.06);
+  text-align:center;
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:var(--font-display);font-size:clamp(42px,5vw,64px);
+  font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--yellow);
+}
+.stat-label{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-top:6px;
+}
+
+/* ─── INTERSECTION REVEAL ─── */
+.rv,.rv-left,.rv-right{
+  opacity:0;transition:opacity .7s,transform .7s;
+}
+.rv{transform:translateY(40px)}
+.rv-left{transform:translateX(-40px)}
+.rv-right{transform:translateX(40px)}
+.rv.visible,.rv-left.visible,.rv-right.visible{
+  opacity:1;transform:translate(0);
+}
+
+/* ─── SECTION COMMONS ─── */
+section{padding:clamp(80px,10vw,140px) clamp(20px,5vw,80px)}
+.section-eyebrow{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);
+  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--yellow)}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(40px,6vw,72px);
+  font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;
+}
+.section-title em{font-style:italic;color:var(--yellow)}
+
+/* ─── SERVICES ─── */
+#servicii{background:var(--black);padding-top:clamp(100px,12vw,160px)}
+.services-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:60px;flex-wrap:wrap;gap:24px;
+}
+.services-intro{
+  font-size:14px;color:rgba(255,255,255,.55);max-width:320px;line-height:1.7;
+  margin-top:16px;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:2px;
+}
+.service-card{
+  position:relative;overflow:hidden;background:var(--gray);
+  aspect-ratio:4/3;
+}
+.service-card:first-child{
+  grid-row:span 2;aspect-ratio:auto;
+}
+.service-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s ease,opacity .5s;
+  opacity:0;
+}
+.service-card img.loaded{opacity:1}
+.service-card:hover img{transform:scale(1.07)}
+.service-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,.92) 0%,transparent 60%);
+  transition:background .4s;
+}
+.service-card:hover .service-overlay{
+  background:linear-gradient(to top,rgba(10,10,10,.97) 0%,rgba(10,10,10,.3) 100%);
+}
+.service-content{
+  position:absolute;bottom:0;left:0;right:0;padding:24px 28px;
+}
+.service-num{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.15em;color:var(--yellow);margin-bottom:8px;
+}
+.service-name{
+  font-family:var(--font-display);font-size:clamp(22px,2.5vw,30px);
+  font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05;
+}
+.service-desc{
+  font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;
+  margin-top:10px;max-height:0;overflow:hidden;
+  transition:max-height .4s ease;
+}
+.service-card:hover .service-desc{max-height:80px}
+.service-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .3s,transform .3s;
+}
+.service-card:hover .service-link{opacity:1;transform:translateY(0)}
+
+/* ─── DIAGONAL CUT ─── */
+.diagonal-cut{
+  width:100%;height:80px;background:var(--gray);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 20%);
+  margin-bottom:-2px;
+}
+
+/* ─── ABOUT ─── */
+#despre{background:var(--gray)}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.about-photo-wrap{
+  position:relative;
+}
+.about-photo-wrap img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  opacity:0;transition:opacity .8s;
+}
+.about-photo-wrap img.loaded{opacity:1}
+.badge-float{
+  position:absolute;background:var(--yellow);color:var(--black);
+  padding:14px 18px;font-family:var(--font-display);
+}
+.badge-float-1{
+  top:28px;right:-24px;
+  font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  animation:floatY 3s ease-in-out infinite;
+}
+.badge-float-2{
+  bottom:40px;left:-24px;
+  font-size:22px;font-weight:900;line-height:1;
+  animation:floatY 3s ease-in-out infinite .8s;
+}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.about-text .section-eyebrow{margin-top:0}
+.about-description{
+  font-size:15px;color:rgba(255,255,255,.7);line-height:1.8;
+  margin-top:20px;margin-bottom:36px;
+}
+.about-features{display:flex;flex-direction:column;gap:0}
+.about-feature{
+  display:flex;gap:20px;padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.about-feature:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.feature-icon{
+  width:40px;height:40px;background:var(--black);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.feature-icon svg{width:20px;height:20px;stroke:var(--yellow);fill:none;stroke-width:1.5}
+.feature-title{
+  font-family:var(--font-display);font-size:15px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;
+}
+.feature-text{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* ─── GALLERY ─── */
+#galerie{background:var(--black)}
+.gallery-grid{
+  margin-top:48px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,300px);
+  gap:4px;
+}
+.gallery-item{
+  position:relative;overflow:hidden;background:var(--gray);
+}
+.gallery-item:first-child{grid-column:span 2;grid-row:span 2}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease,opacity .5s;
+  opacity:0;
+}
+.gallery-item img.loaded{opacity:1}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 24px;
+  background:linear-gradient(to top,rgba(10,10,10,.85) 0%,transparent 100%);
+  font-family:var(--font-display);font-size:13px;font-weight:400;font-style:italic;
+  color:rgba(255,255,255,.8);letter-spacing:.03em;
+  transform:translateY(100%);transition:transform .35s ease;
+}
+.gallery-item:hover .gallery-caption{transform:translateY(0)}
+
+/* ─── REVIEWS ─── */
+#recenzii{padding:0}
+.reviews-hero{
+  position:relative;height:400px;overflow:hidden;
+}
+.reviews-hero img{
+  width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;
+}
+.reviews-hero img.loaded{opacity:1}
+.reviews-hero::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(10,10,10,.72);
+}
+.reviews-hero-content{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px;
+}
+.reviews-rating{
+  font-family:var(--font-display);font-size:clamp(64px,10vw,96px);
+  font-weight:900;letter-spacing:-.03em;color:var(--yellow);line-height:1;
+}
+.reviews-stars{display:flex;gap:4px;justify-content:center;margin:8px 0 16px}
+.reviews-stars svg{width:20px;height:20px;fill:var(--yellow)}
+.reviews-tagline{
+  font-family:var(--font-display);font-size:16px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);
+}
+.reviews-grid-wrap{
+  padding:80px clamp(20px,5vw,80px);background:var(--gray);
+}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  margin-top:48px;
+}
+.review-card{
+  background:var(--black);padding:36px 32px;
+  border:1px solid rgba(255,255,255,.06);
+  transition:border-color .3s;
+}
+.review-card:hover{border-color:rgba(245,230,66,.25)}
+.review-avatar{
+  width:52px;height:52px;border-radius:50%;object-fit:cover;
+  margin-bottom:16px;opacity:0;transition:opacity .5s;
+  border:2px solid rgba(245,230,66,.3);
+}
+.review-avatar.loaded{opacity:1}
+.review-stars{display:flex;gap:3px;margin-bottom:12px}
+.review-stars svg{width:14px;height:14px;fill:var(--yellow)}
+.review-text{
+  font-size:14px;color:rgba(255,255,255,.7);line-height:1.75;
+  font-style:italic;margin-bottom:16px;
+}
+.review-author{
+  font-family:var(--font-display);font-size:13px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.review-date{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px}
+
+/* ─── CONTACT ─── */
+#contact{padding:0}
+.contact-inner{
+  display:grid;grid-template-columns:1fr 1fr;min-height:600px;
+}
+.contact-photo{
+  position:relative;overflow:hidden;
+}
+.contact-photo img{
+  width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;
+}
+.contact-photo img.loaded{opacity:1}
+.contact-dark{
+  background:var(--gray);
+  padding:clamp(48px,7vw,80px) clamp(36px,5vw,72px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.contact-dark .section-eyebrow{margin-bottom:24px}
+.contact-phone-big{
+  font-family:var(--font-display);font-size:clamp(32px,4vw,52px);
+  font-weight:900;letter-spacing:-.01em;color:var(--yellow);
+  transition:color .2s;margin-bottom:8px;
+}
+.contact-phone-big:hover{color:#fff}
+.contact-phone-label{
+  font-size:12px;color:rgba(255,255,255,.4);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:36px;
+}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-display);font-size:13px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:#25d366;color:#fff;
+  padding:14px 28px;margin-bottom:40px;
+  transition:background .2s,transform .2s;
+  width:fit-content;
+}
+.wa-btn:hover{background:#1db852;transform:translateY(-2px)}
+.wa-btn svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
+.contact-info-rows{display:flex;flex-direction:column;gap:0}
+.contact-row{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.contact-row:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.contact-row-icon{
+  width:36px;height:36px;background:rgba(245,230,66,.1);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.contact-row-icon svg{width:16px;height:16px;stroke:var(--yellow);fill:none;stroke-width:1.5}
+.contact-row-label{
+  font-family:var(--font-display);font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);
+  margin-bottom:3px;
+}
+.contact-row-value{font-size:14px;color:rgba(255,255,255,.8);line-height:1.5}
+
+/* ─── FOOTER ─── */
+footer{
+  background:#050505;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:72px clamp(20px,5vw,80px) 36px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  margin-bottom:56px;
+}
+.footer-brand{
+  font-family:var(--font-display);font-size:36px;font-weight:900;
+  font-style:italic;text-transform:uppercase;line-height:1;margin-bottom:16px;
+}
+.footer-brand em{color:var(--yellow);font-style:normal}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;max-width:260px}
+.footer-col-title{
+  font-family:var(--font-display);font-size:11px;font-weight:800;
+  letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);
+  margin-bottom:20px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{
+  font-size:13px;color:rgba(255,255,255,.6);transition:color .2s;
+}
+.footer-links a:hover{color:var(--yellow)}
+.footer-contact-item{
+  display:flex;flex-direction:column;gap:3px;margin-bottom:14px;
+}
+.footer-contact-item span:first-child{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);
+}
+.footer-contact-item span:last-child{font-size:13px;color:rgba(255,255,255,.6)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.25)}
+.footer-domain{
+  font-family:var(--font-display);font-size:13px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);
+}
+.footer-credit{font-size:11px;color:rgba(255,255,255,.2)}
+.footer-credit a{color:var(--yellow);opacity:.7;transition:opacity .2s}
+.footer-credit a:hover{opacity:1}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .service-card:first-child{grid-row:span 1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .about-inner{grid-template-columns:1fr;gap:48px}
+  .badge-float-1{right:0}
+  .badge-float-2{left:0}
+  .reviews-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .contact-photo{height:340px}
+}
+@media(max-width:768px){
+  :root{--nav-h:64px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  body{cursor:auto}
+  #cursor,#cursor-ring{display:none}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
+  .service-card:first-child{grid-row:span 1;aspect-ratio:4/3}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+  }
+  .gallery-item:first-child{grid-column:span 2;grid-row:span 1;height:300px}
+  .gallery-item{height:200px}
+  .footer-grid{grid-template-columns:1fr}
+  .scroll-indicator{display:none}
+  .hero-badge{bottom:24px;right:clamp(20px,5vw,80px)}
+}
+@media(max-width:480px){
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .hero-h1{font-size:clamp(48px,12vw,80px)}
+  .hero-actions{flex-direction:column;gap:12px}
+  .btn-primary,.btn-ghost{text-align:center}
+  .reviews-grid{grid-template-columns:1fr}
+  #demo-banner span{font-size:9px;letter-spacing:.06em}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- DEMO BANNER -->
+<div id="demo-banner">
+  <span>Demo &nbsp;&middot;&nbsp; <em>Karma Fitness</em> &nbsp;&middot;&nbsp; Gherla &nbsp;&middot;&nbsp; <em>NO1</em> &nbsp;&middot;&nbsp; LOCALWEB</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Karma<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#despre">Despre</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#recenzii">Recenzii</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:0748585776" class="nav-cta">Suna Acum</a>
+  <button class="hamburger" id="hamburger" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#servicii" class="menu-link">Servicii</a>
+  <a href="#despre" class="menu-link">Despre</a>
+  <a href="#galerie" class="menu-link">Galerie</a>
+  <a href="#recenzii" class="menu-link">Recenzii</a>
+  <a href="#contact" class="menu-link">Contact</a>
+  <div class="menu-phone">0748 585 776</div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img 
+      data-src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      alt="Karma Fitness Gherla — sala de fitness"
+    >
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Gherla, Romania &mdash; Nr. 1</div>
+    <h1 class="hero-h1">
+      Forja-ti<br>
+      <em>Destinul</em><br>
+      Aici
+    </h1>
+    <p class="hero-sub">Sala de fitness premium din Gherla. Echipamente de top, antrenori certificati, atmosfera care te impinge dincolo de limite.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Incepe Acum</a>
+      <a href="#servicii" class="btn-ghost">Descopera Serviciile</a>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="stars">4.9&#9733;</div>
+    <div class="count">28 Recenzii Google</div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track">
+    <!-- JS va duplica -->
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar rv">
+  <div class="stat-item">
+    <div class="stat-num">4.9<span style="font-size:.6em">&#9733;</span></div>
+    <div class="stat-label">Rating Google</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">28+</div>
+    <div class="stat-label">Recenzii Verificate</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Tipuri de Antrenament</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">#1</div>
+    <div class="stat-label">Online in Gherla</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicii">
+  <div class="services-header rv">
+    <div>
+      <div class="section-eyebrow">Ce Oferim</div>
+      <h2 class="section-title">Serviciile<br><em>Noastre</em></h2>
+    </div>
+    <p class="services-intro">Fiecare program este conceput pentru a te transforma — indiferent de nivelul tau actual de fitness.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Card 1: span 2 rows -->
+    <div class="service-card rv" style="transition-delay:.05s">
+      <img data-src="https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fitness">
+      <div class="service-overlay"></div>
+      <div class="service-content">
+        <div class="service-num">01</div>
+        <div class="service-name">Fitness<br>General</div>
+        <div class="service-desc">Programe personalizate de forta si rezistenta pentru orice nivel, de la incepator la avansat.</div>
+        <a href="#contact" class="service-link">Descopera <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="service-card rv" style="transition-delay:.1s">
+      <img data-src="https://images.pexels.com/photos/3253501/pexels-photo-3253501.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cardio">
+      <div class="service-overlay"></div>
+      <div class="service-content">
+        <div class="service-num">02</div>
+        <div class="service-name">Zone Cardio</div>
+        <div class="service-desc">Echipamente cardio moderne: benzi, biciclete, eliptice.</div>
+        <a href="#contact" class="service-link">Descopera <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="service-card rv" style="transition-delay:.15s">
+      <img data-src="https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Personal Training">
+      <div class="service-overlay"></div>
+      <div class="service-content">
+        <div class="service-num">03</div>
+        <div class="service-name">Personal<br>Training</div>
+        <div class="service-desc">Antrenor dedicat, plan individualizat, rezultate garantate.</div>
+        <a href="#contact" class="service-link">Descopera <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="service-card rv" style="transition-delay:.2s">
+      <img data-src="https://images.pexels.com/photos/2261482/pexels-photo-2261482.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Clase de Grup">
+      <div class="service-overlay"></div>
+      <div class="service-content">
+        <div class="service-num">04</div>
+        <div class="service-name">Clase<br>de Grup</div>
+        <div class="service-desc">Spinning, HIIT, aerobic — energie colectiva, rezultate reale.</div>
+        <a href="#contact" class="service-link">Descopera <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="service-card rv" style="transition-delay:.25s">
+      <img data-src="https://images.pexels.com/photos/1552106/pexels-photo-1552106.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Nutritie">
+      <div class="service-overlay"></div>
+      <div class="service-content">
+        <div class="service-num">05</div>
+        <div class="service-name">Nutritie &amp;<br>Recuperare</div>
+        <div class="service-desc">Consiliere nutritionala si tehnici de recuperare activa.</div>
+        <a href="#contact" class="service-link">Descopera <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="service-card rv" style="transition-delay:.3s">
+      <img data-src="https://images.pexels.com/photos/841131/pexels-photo-841131.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Forta">
+      <div class="service-overlay"></div>
+      <div class="service-content">
+        <div class="service-num">06</div>
+        <div class="service-name">Zona<br>de Forta</div>
+        <div class="service-desc">Gantere, bare libere, aparate multifunctionale profesionale.</div>
+        <a href="#contact" class="service-link">Descopera <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGONAL CUT -->
+<div class="diagonal-cut"></div>
+
+<!-- ABOUT -->
+<section id="despre">
+  <div class="about-inner">
+    <div class="about-photo-wrap rv-left">
+      <img data-src="https://images.pexels.com/photos/1552250/pexels-photo-1552250.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Karma Fitness — despre noi">
+      <div class="badge-float badge-float-1">Prima sala<br>online din Gherla</div>
+      <div class="badge-float badge-float-2">Est.<br>2024</div>
+    </div>
+    <div class="about-text rv-right">
+      <div class="section-eyebrow">Cine Suntem</div>
+      <h2 class="section-title">Mai Mult<br>Decat<br><em>O Sala</em></h2>
+      <p class="about-description">Karma Fitness nu este doar un spatiu cu echipamente. Este locul unde Gherla isi defineste standardele in fitness. Suntem dedicati fiecarui membru — de la primul antrenament pana la obiecivele cele mai ambitioase.</p>
+
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">Echipamente Premium</div>
+            <div class="feature-text">Aparate de ultima generatie, intretinute impecabil pentru performanta maxima.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">Antrenori Certificati</div>
+            <div class="feature-text">Personal calificat, pasionat, gata sa te ghideze spre rezultate concrete.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">Mediu Sigur si Curat</div>
+            <div class="feature-text">Igienizare constanta, vestiare moderne, atmosfera pozitiva si motivanta.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">Rezultate Dovedite</div>
+            <div class="feature-text">Rating 4.9 stele din 28 recenzii. Membrii nostri vorbesc in locul nostru.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerie" style="background:var(--black)">
+  <div class="rv">
+    <div class="section-eyebrow">Atmosfera</div>
+    <h2 class="section-title">Galeria<br><em>Noastra</em></h2>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item rv" style="transition-delay:.05s">
+      <img data-src="https://images.pexels.com/photos/3253502/pexels-photo-3253502.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Sala principala">
+      <div class="gallery-caption">Zona centrala — forta si putere</div>
+    </div>
+    <div class="gallery-item rv" style="transition-delay:.1s">
+      <img data-src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cardio zone">
+      <div class="gallery-caption">Zona cardio premium</div>
+    </div>
+    <div class="gallery-item rv" style="transition-delay:.15s">
+      <img data-src="https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Training">
+      <div class="gallery-caption">Antrenament intensiv</div>
+    </div>
+    <div class="gallery-item rv" style="transition-delay:.2s">
+      <img data-src="https://images.pexels.com/photos/2261482/pexels-photo-2261482.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Clase grup">
+      <div class="gallery-caption">Clase de grup dinamice</div>
+    </div>
+    <div class="gallery-item rv" style="transition-delay:.25s">
+      <img data-src="https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Personal training">
+      <div class="gallery-caption">Personal training dedicat</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="recenzii" style="padding:0">
+  <div class="reviews-hero">
+    <img data-src="https://images.pexels.com/photos/1552106/pexels-photo-1552106.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Karma Fitness recenzii">
+    <div class="reviews-hero-content">
+      <div class="reviews-rating">4.9</div>
+      <div class="reviews-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+      </div>
+      <div class="reviews-tagline">28 recenzii verificate Google</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid-wrap">
+    <div class="rv">
+      <div class="section-eyebrow">Ce Spun Membrii</div>
+      <h2 class="section-title">Vocea<br><em>Comunitatii</em></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card rv" style="transition-delay:.05s">
+        <img class="review-avatar" data-src="https://images.pexels.com/photos/841131/pexels-photo-841131.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Andrei M">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <p class="review-text">Cea mai buna sala din zona! Echipamentele sunt impecabile, personalul extraordinar de prietenos si profesionist. Am vazut rezultate in doar 2 luni.</p>
+        <div class="review-author">Andrei M.</div>
+        <div class="review-date">Acum 2 saptamani &mdash; Google</div>
+      </div>
+
+      <div class="review-card rv" style="transition-delay:.1s">
+        <img class="review-avatar" data-src="https://images.pexels.com/photos/1552250/pexels-photo-1552250.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Maria P">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <p class="review-text">Am inceput de la zero si acum ma simt mai puternica si mai increzatoare ca niciodata. Antrenorii sunt super motivanti si spatiul este mereu curat.</p>
+        <div class="review-author">Maria P.</div>
+        <div class="review-date">Acum 1 luna &mdash; Google</div>
+      </div>
+
+      <div class="review-card rv" style="transition-delay:.15s">
+        <img class="review-avatar" data-src="https://images.pexels.com/photos/3253502/pexels-photo-3253502.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Cosmin D">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <p class="review-text">Karma Fitness a schimbat total rutina mea. Atmosfera este electrizanta, echipamentele de top si pretul mai mult decat corect pentru calitatea oferita.</p>
+        <div class="review-author">Cosmin D.</div>
+        <div class="review-date">Acum 3 saptamani &mdash; Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0">
+  <div class="contact-inner">
+    <div class="contact-photo rv-left">
+      <img data-src="https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Contact Karma Fitness">
+    </div>
+    <div class="contact-dark rv-right">
+      <div class="section-eyebrow">Contacteaza-ne</div>
+      <h2 class="section-title" style="margin-bottom:28px">Hai sa<br><em>Vorbim</em></h2>
+
+      <a href="tel:0748585776" class="contact-phone-big">0748 585 776</a>
+      <div class="contact-phone-label">Luni &mdash; Duminica, 06:00 &mdash; 22:00</div>
+
+      <a href="https://wa.me/40748585776" target="_blank" rel="noopener" class="wa-btn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp
+      </a>
+
+      <div class="contact-info-rows">
+        <div class="contact-row">
+          <div class="contact-row-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-row-label">Adresa</div>
+            <div class="contact-row-value">Strada Bobalna Nr.8-10<br>405300 Gherla, Romania</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="contact-row-label">Program</div>
+            <div class="contact-row-value">Luni &mdash; Duminica<br>06:00 &mdash; 22:00</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <div class="contact-row-label">Rating</div>
+            <div class="contact-row-value">4.9 stele &mdash; 28 recenzii Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><em>Karma</em> Fitness</div>
+      <p class="footer-tagline">Sala de fitness premium din Gherla. Locul unde puterea intalneste dedicarea.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigare</div>
+      <ul class="footer-links">
+        <li><a href="#servicii">Servicii</a></li>
+        <li><a href="#despre">Despre Noi</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#recenzii">Recenzii</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Servicii</div>
+      <ul class="footer-links">
+        <li><a href="#servicii">Fitness General</a></li>
+        <li><a href="#servicii">Zone Cardio</a></li>
+        <li><a href="#servicii">Personal Training</a></li>
+        <li><a href="#servicii">Clase de Grup</a></li>
+        <li><a href="#servicii">Nutritie</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-contact-item">
+        <span>Telefon</span>
+        <span><a href="tel:0748585776" style="color:rgba(255,255,255,.6);transition:color .2s" onmouseover="this.style.color='#f5e642'" onmouseout="this.style.color='rgba(255,255,255,.6)'">0748 585 776</a></span>
+      </div>
+      <div class="footer-contact-item">
+        <span>Adresa</span>
+        <span>Str. Bobalna Nr.8-10, Gherla</span>
+      </div>
+      <div class="footer-contact-item">
+        <span>Program</span>
+        <span>Lu&mdash;Du: 06:00&mdash;22:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2024 Karma Fitness Gherla. Toate drepturile rezervate.</div>
+    <div class="footer-domain">karma-fitness.ro</div>
+    <div class="footer-credit">Site realizat de <a href="#">LOCALWEB</a> &mdash;</div>
+  </div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ─── MARQUEE ───
+const items=['Fitness General','Cardio','Personal Training','Clase de Grup','Nutritie','Zona de Forta','Gherla','4.9 Stele'];
+const track=document.getElementById('marquee-track');
+let html='';
+for(let i=0;i<4;i++){
+  items.forEach(t=>{
+    html+=`<div class="marquee-item">${t}<span class="marquee-dot"></span></div>`;
+  });
+}
+track.innerHTML=html+track.innerHTML;
+// duplicate for seamless
+track.innerHTML+=track.innerHTML;
+
+// ─── NAVBAR ───
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ─── MOBILE MENU ───
+const burger=document.getElementById('hamburger');
+const menu=document.getElementById('mobile-menu');
+burger.addEventListener('click',()=>{
+  burger.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow=menu.classList.contains('open')?'hidden':'';
+});
+menu.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    burger.classList.remove('open');
+    menu.classList.remove('open');
+    document.body.style.overflow='';
+  });
+});
+
+// ─── SMOOTH SCROLL with offset ───
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(!target)return;
+    e.preventDefault();
+    const offset=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||72;
+    const top=target.getBoundingClientRect().top+window.scrollY - offset - 36;
+    window.scrollTo({top,behavior:'smooth'});
+  });
+});
+
+// ─── LAZY IMAGES ───
+function loadImg(img){
+  const src=img.dataset.src;
+  if(!src)return;
+  const i=new Image();
+  i.onload=()=>{img.src=src;img.classList.add('loaded')};
+  i.onerror=()=>{img.style.background='linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%)'};
+  i.src=src;
+}
+const imgObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){loadImg(e.target);imgObserver.unobserve(e.target)}});
+},{rootMargin:'200px'});
+document.querySelectorAll('img[data-src]').forEach(img=>imgObserver.observe(img));
+
+// ─── INTERSECTION REVEAL ───
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible')}
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rv-left,.rv-right').forEach(el=>revealObserver.observe(el));
+</script>
+</body>
+</html>
+
